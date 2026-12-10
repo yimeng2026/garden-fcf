@@ -1,0 +1,132 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "garden-fcf/falsifiable-claim-v1",
+ "title": "可证伪声明格式（Falsifiable Claim Format）v1",
+ "description": "任何实证主张的机器可读格式：主指标、零模型、阈值、停止条件、研究阶段、证据哈希。garden-null-registry（H9）与 garden-gatekeeper（H10）直接消费本格式。",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "claim_id",
+  "statement",
+  "main_metric",
+  "zero_model",
+  "stop_conditions",
+  "research_phase",
+  "verdict"
+ ],
+ "properties": {
+  "claim_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{3,63}$"
+  },
+  "statement": {
+   "type": "string",
+   "minLength": 12
+  },
+  "main_metric": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "direction",
+    "threshold"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "direction": {
+     "enum": [
+      "higher_better",
+      "lower_better"
+     ]
+    },
+    "threshold": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "zero_model": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "definition"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "matched_random",
+      "shuffled",
+      "phase_randomized",
+      "seasonal_naive",
+      "matched_literature",
+      "other"
+     ]
+    },
+    "definition": {
+     "type": "string",
+     "minLength": 12
+    },
+    "params": {
+     "type": "object"
+    }
+   }
+  },
+  "stop_conditions": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 4
+   }
+  },
+  "research_phase": {
+   "enum": [
+    "Exploratory",
+    "Confirmatory"
+   ]
+  },
+  "verdict": {
+   "enum": [
+    "通过",
+    "未通过",
+    "跳过",
+    "受阻",
+    "未运行"
+   ]
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "sha256"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{64})$"
+     }
+    }
+   }
+  },
+  "claimcheck": {
+   "type": "object",
+   "properties": {
+    "doi": {
+     "type": "string"
+    },
+    "expect": {
+     "type": "object"
+    }
+   }
+  }
+ }
+}
