@@ -1,0 +1,35 @@
+{
+ "claim_id": "G2-vo2-mechanism-triple",
+ "statement": "VO₂ 两终端器件的阻变机制可由三项独立检验（脉冲宽度扫描/热沉对照/在线温度对照）定性为电触发或热触发；三项指向不一致时输出混合机制",
+ "main_metric": {
+  "name": "三项检验指向一致性",
+  "direction": "higher_better",
+  "threshold": "三项全部一致方可定性；任二不一致即混合机制"
+ },
+ "zero_model": {
+  "type": "other",
+  "definition": "空白伪器件（无 VO₂ 的同版图结构）上重复同一电脉冲流程——若伪器件出现同等阻变，则主张器件相变机制判 null",
+  "params": {
+   "blank_device_n": 5
+  }
+ },
+ "stop_conditions": [
+  "三项检验矛盾且无法收敛",
+  "自加热烧毁率超预注册上限"
+ ],
+ "research_phase": "Confirmatory",
+ "verdict": "未运行",
+ "evidence": [
+  {
+   "name": "占位（实测未开始）",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "claimcheck": {
+  "doi": "10.1038/s41586-026-11205-z",
+  "expect": {
+   "year": 2026,
+   "author_family": "Dai"
+  }
+ }
+}
